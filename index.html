@@ -107,9 +107,32 @@ font-size:14px;font-weight:500;color:var(--muted);white-space:nowrap;
 .result-line{margin-left:auto;font-size:13px;color:var(--muted);white-space:nowrap}
 .result-line b{color:var(--ink);font-family:"Rajdhani",sans-serif;font-size:17px}
 @media (max-width:640px){
-.toolbar-in{padding:12px 14px 10px}
-.search-row select{flex:1 1 44%}
-.result-line{margin-left:0}
+/* compact sticky toolbar: search+count / two selects / channel / era */
+.toolbar-in{position:relative;padding:7px 12px;gap:5px}
+.search-row{gap:6px}
+.search-box{flex:0 1 calc(100% - 80px)}
+.search-box input{min-height:38px;padding:7px 36px 7px 34px;border-radius:10px}
+.search-box svg{left:11px;width:16px;height:16px}
+.search-clear{width:32px;height:32px}
+.search-row select{
+flex:1 1 calc(50% - 3px);min-width:0;min-height:34px;padding:3px 6px;
+font-size:13px;border-radius:10px;
+}
+.filter-row{flex-direction:column;align-items:stretch;flex-wrap:nowrap;gap:5px}
+.seg{
+flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;
+-webkit-overflow-scrolling:touch;border-radius:10px;
+}
+.seg::-webkit-scrollbar{display:none}
+.seg button{
+flex:none;min-height:28px;padding:3px 12px;
+font-size:13px;border-radius:8px;
+}
+.result-line{
+position:absolute;top:26px;right:12px;width:74px;margin:0;
+transform:translateY(-50%);text-align:right;font-size:12px;
+}
+.result-line b{font-size:15px}
 }
 
 /* ---------- grid ---------- */
